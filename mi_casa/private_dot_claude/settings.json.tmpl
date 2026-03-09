@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Linear__get_attachment",
+      "mcp__claude_ai_Linear__list_comments",
+      "mcp__claude_ai_Linear__list_cycles",
+      "mcp__claude_ai_Linear__get_document",
+      "mcp__claude_ai_Linear__list_documents",
+      "mcp__claude_ai_Linear__extract_images",
+      "mcp__claude_ai_Linear__get_issue",
+      "mcp__claude_ai_Linear__list_issues",
+      "mcp__claude_ai_Linear__list_issue_statuses",
+      "mcp__claude_ai_Linear__get_issue_status",
+      "mcp__claude_ai_Linear__list_issue_labels",
+      "mcp__claude_ai_Linear__list_projects",
+      "mcp__claude_ai_Linear__get_project",
+      "mcp__claude_ai_Linear__list_project_labels",
+      "mcp__claude_ai_Linear__list_milestones",
+      "mcp__claude_ai_Linear__get_milestone",
+      "mcp__claude_ai_Linear__list_teams",
+      "mcp__claude_ai_Linear__get_team",
+      "mcp__claude_ai_Linear__list_users",
+      "mcp__claude_ai_Linear__get_user",
+      "mcp__claude_ai_Linear__search_documentation",
+      "mcp__claude_ai_Linear__list_initiatives",
+      "mcp__claude_ai_Linear__get_initiative",
+      "mcp__claude_ai_Linear__get_status_updates"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "{{ .chezmoi.homeDir }}/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "code-simplifier@claude-plugins-official": true,
+    "tmux-cli@cctools-plugins": true,
+    "slack@claude-plugins-official": true,
+    "superpowers-lab@superpowers-marketplace": true,
+    "superpowers@superpowers-marketplace": true,
+    "claude-session-driver@superpowers-marketplace": true{{ if eq .domain "sensorup" }},
+    "sensorup-claude-code@sensorup-claude-code": true{{ end }}
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/block-push-to-protected.sh",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}

@@ -1,13 +1,13 @@
 {{- $computerName := output "scutil" "--get" "ComputerName" | trim -}}
-{{- $computers := dict "toledo" "xczimi" "calgary" "sensorup" -}}
+{{- $machines := dict
+    "toledo" (dict "domain" "personal" "email" "xczimi@gmail.com" "name" "Peter Czimmermann")
+    "calgary" (dict "domain" "sensorup" "email" "peter.czimmermann@sensorup.com" "name" "Peter Czimmermann")
+    "vancouver" (dict "domain" "personal" "email" "xczimi@gmail.com" "name" "Peter Czimmermann")
+-}}
+{{- $machine := get $machines $computerName -}}
 data:
   city: {{ $computerName | quote }}
-  domain: {{ get $computers $computerName | quote }}
-{{- if eq .domain "sensorup" }}
-  email: peter.czimmermann@sensorup.com
-  secondaryEmail: xczimi@gmail.com
-{{- else if eq .domain "xczimi" }}
-  email: peter.czimmermann@sensorup.com
-  secondaryEmail: xczimi@gmail.com
-{{- end }}
-  op_account: {{ env "OP_ACCOUNT" |  quote }}
+  domain: {{ get $machine "domain" | quote }}
+  email: {{ get $machine "email" | quote }}
+  name: {{ get $machine "name" | quote }}
+  op_account: {{ env "OP_ACCOUNT" | quote }}

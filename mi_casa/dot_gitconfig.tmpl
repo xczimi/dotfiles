@@ -1,8 +1,10 @@
 [credential]
 	helper = osxkeychain
 [user]
-	name = Peter Czimmermann
-	email = peter.czimmermann@sensorup.com
+	name = {{ .name }}
+	email = {{ .email }}
+[includeIf "gitdir:~/Private/"]
+	path = ~/Private/.gitconfig
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
@@ -15,11 +17,22 @@
 	desc = describe --tags --always --abbrev
 [core]
 	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
+	autocrlf = input
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = 1
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
+	path =
 [mergetool "sourcetree"]
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
 [pull]
 	rebase = true
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

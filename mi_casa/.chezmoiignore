@@ -39,3 +39,30 @@ Documents
 .vimrc
 .zshrc
 {{ end }}
+
+{{ if ne .domain "sensorup" }}
+.config/fish/functions/su-*
+.config/fish/functions/ecr-*
+.config/fish/functions/sls-*
+.config/fish/functions/slsconfig.fish
+.config/fish/functions/slsdgql.fish
+.config/fish/functions/slsdv.fish
+.config/fish/functions/ssm-init.fish
+.config/fish/functions/sso-sls.fish
+.config/fish/functions/transfer-ssm-parameter.fish
+.config/fish/functions/will-blueprints-plan.fish
+.config/fish/functions/re-danger.fish
+.config/fish/functions/arch.fish
+.config/fish/functions/cdc.fish
+.config/fish/functions/cdd.fish
+.config/fish/functions/forc.fish
+.config/fish/functions/sucomps.fish
+.config/fish/functions/pysup.fish
+.config/fish/functions/mf*.fish
+.config/fish/functions/jira.fish
+.config/fish/functions/jopen.fish
+.config/fish/functions/tf-reapply.fish
+.config/fish/functions/tf-redeploy.fish
+.config/fish/functions/tf-redeploy-init.fish
+.config/fish/functions/tfs.fish
+{{ end }}

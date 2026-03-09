@@ -35,15 +35,12 @@ A **shell script** (`~/inventory-report.sh`) that generates a **Markdown report*
 - **Global packages:** npm, pip, gem — list what's installed, flag outdated
 - **Decision helper:** `brew bundle dump` captures current state; consider switching to mise/asdf for unified runtime management instead of separate version managers
 
-### 4. Projects & Code (~28 GB across 70+ repos)
-- **~/Projects/** (20 GB) — repos grouped by subfolder, size, remote URL, dirty/clean
+### 4. Projects & Code (~8 GB across ~50 repos)
 - **~/GitHub/** (804 MB) — 51 repos
 - **~/Private/** (6.7 GB) — personal projects
 - **JetBrains project dirs** — WebstormProjects, PycharmProjects, GolandProjects, PhpstormProjects
+- **Note:** ~/Projects/ is excluded (SensorUp work, not needed on personal laptop)
 - **CRITICAL**: Unpushed/uncommitted work flagged prominently
-  - SOW-2002 infra repos: 448 + 365 + 360 unpushed commits
-  - su-methane-reconcile-backend: 13 unpushed commits
-  - ~10 repos with uncommitted changes
 - **Modernize:** Flag repos with very old last-commit dates as potentially abandoned; note if any use deprecated frameworks/tools
 - **Decision helper:** Clean repos = re-clone on demand; dirty repos = must push/commit before migration
 
@@ -60,8 +57,8 @@ A **shell script** (`~/inventory-report.sh`) that generates a **Markdown report*
 
 ### 7. Credentials & Secrets (Security Audit)
 - AWS credential CSVs in ~/Downloads (7 files — cleanup!)
-- .env files in projects (list locations)
-- PEM keys in Private/ and Projects/
+- .env files in personal projects (list locations)
+- PEM keys in Private/
 - npm token in ~/.npmrc, Docker ECR credentials
 - SSH keys in ~/.ssh/
 - **Modernize:** Recommend 1Password SSH agent instead of raw key files; suggest AWS SSO/IAM Identity Center instead of static CSV credentials
