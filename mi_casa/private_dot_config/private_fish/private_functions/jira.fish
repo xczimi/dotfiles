@@ -1,0 +1,3 @@
+function jira --wraps='docker run -it -e JIRA_API_TOKEN={$JIRA_API_TOKEN} --entrypoint /bin/jira --rm ghcr.io/ankitpokhrel/jira-cli:latest' --wraps='docker run -it -e JIRA_API_TOKEN={$JIRA_API_TOKEN} -v ~/.config:/root/.config --entrypoint /bin/jira --rm ghcr.io/ankitpokhrel/jira-cli:latest' --description 'alias jira docker run -it -e JIRA_API_TOKEN={$JIRA_API_TOKEN} -v ~/.config:/root/.config --entrypoint /bin/jira --rm ghcr.io/ankitpokhrel/jira-cli:latest'
+  docker run -it -e JIRA_API_TOKEN={$JIRA_API_TOKEN} -v ~/.config:/root/.config --entrypoint /bin/jira --rm ghcr.io/ankitpokhrel/jira-cli:latest $argv; 
+end

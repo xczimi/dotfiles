@@ -1,0 +1,68 @@
+tap "1password/tap"
+tap "hashicorp/tap"
+
+# Core CLI tools
+brew "bat"
+brew "chezmoi"
+brew "coreutils"
+brew "direnv"
+brew "duti"
+brew "eza"
+brew "findutils"
+brew "fish"
+brew "fnm"
+brew "gawk"
+brew "gh"
+brew "ghq"
+brew "git"
+brew "git-delta"
+brew "git-extras"
+brew "git-lfs"
+brew "gnu-sed"
+brew "gnu-tar"
+brew "gnupg"
+brew "grep"
+brew "jq"
+brew "just"
+brew "mas"
+brew "midnight-commander"
+brew "moreutils"
+brew "pstree"
+brew "pv"
+brew "rclone"
+brew "scmpuff"
+brew "shellcheck"
+brew "starship"
+brew "tenv"
+brew "tmux"
+brew "tree"
+brew "uv"
+brew "watch"
+brew "wget"
+brew "yq"
+brew "zip"
+brew "zoxide"
+
+# Media
+brew "ffmpeg"
+brew "imagemagick"
+brew "sox"
+
+# Development
+brew "go"
+brew "openjdk"
+
+cask "1password-cli"
+{{ if eq .domain "sensorup" }}
+# SensorUp-specific
+brew "hashicorp/tap/packer"
+brew "tflint"
+{{ end }}
+# Mac App Store
+mas "Magnet", id: 441258766
+mas "Mini Calendar", id: 1088779979
+mas "NordVPN", id: 905953485
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Speedtest", id: 1153157709
+mas "Yubico Authenticator", id: 1497506650

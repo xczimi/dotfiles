@@ -1,39 +1,27 @@
-set -e fish_user_paths
+# Managed by chezmoi — do not edit directly
 
-set -U fish_user_paths "/usr/local/bin"   $fish_user_paths
+# PATH setup
+fish_add_path {{ .chezmoi.homeDir }}/bin
+fish_add_path /opt/homebrew/bin
+fish_add_path /usr/local/bin
 
-set -U fish_user_paths "{{ .chezmoi.homeDir }}/bin"   $fish_user_paths
+# direnv
+command -q direnv && direnv hook fish | source
 
-set -U fish_user_paths "/opt/homebrew/bin"   $fish_user_paths
-
-set -U fish_user_paths "/usr/local/opt/gettext/bin" $fish_user_paths
-set -U fish_user_paths "/usr/local/opt/openssl/bin" $fish_user_paths
-
-set -U fish_user_paths "{{ .chezmoi.homeDir }}/Library/Android/sdk/platform-tools" $fish_user_paths
-
-set -U fish_user_paths "/usr/local/opt/icu4c/bin" $fish_user_paths
-set -U fish_user_paths "/usr/local/opt/icu4c/sbin" $fish_user_paths
-
-set -U fish_user_paths "{{ .chezmoi.homeDir }}/sdk/go1.14.2/bin" $fish_user_paths
-
-set -U fish_user_paths $fish_user_paths "{{ .chezmoi.homeDir }}/Library/Python/3.7/bin"
-set -U fish_user_paths $fish_user_paths "/Library/Frameworks/Python.framework/Versions/3.7/bin"
-
-set -U fish_user_paths "./node_modules/.bin" $fish_user_paths
-
-# tabtab source for serverless package
-# uninstall by removing these lines or running `tabtab uninstall serverless`
-[ -f /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/serverless.fish ]; and . /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/serverless.fish
-# tabtab source for sls package
-# uninstall by removing these lines or running `tabtab uninstall sls`
-[ -f /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/sls.fish ]; and . /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/sls.fish
-# tabtab source for slss package
-# uninstall by removing these lines or running `tabtab uninstall slss`
-[ -f /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/slss.fish ]; and . /usr/local/lib/node_modules/serverless/node_modules/tabtab/.completions/slss.fishset -g fish_user_paths "/usr/local/opt/gnu-getopt/bin" $fish_user_paths
+# asdf (if installed)
+test -e ~/.asdf/asdf.fish && source ~/.asdf/asdf.fish
 
 if status is-interactive
-	date
+    # Starship prompt
+    command -q starship && starship init fish | source
+
+    # Tool integrations (fnm, zoxide handled via conf.d)
+    command -q zoxide && zoxide init fish | source
+
+    date
 end
 
-test -e {$HOME}/.iterm2_shell_integration.fish ; and source {$HOME}/.iterm2_shell_integration.fish
+# iTerm2 shell integration
+test -e {$HOME}/.iterm2_shell_integration.fish && source {$HOME}/.iterm2_shell_integration.fish
 
+ulimit -n 1024
